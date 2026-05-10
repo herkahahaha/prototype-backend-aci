@@ -1,0 +1,37 @@
+app:
+  name: "flight-schedule-api"
+  port: 3000
+  env: "development"
+
+redis:
+  url: "${REDIS_URL}"
+  ttl: 600 # 10 minutes in seconds
+
+cache:
+  defaultTTL: 600
+  flightTTL: 300
+  airlineTTL: 3600
+  airportTTL: 3600
+
+sources:
+  airlineA:
+    name: "Airline Alpha"
+    baseUrl: "${AIRLINE_A_URL}"
+    timeout: 5000
+    retryAttempts: 3
+    enabled: true
+  airlineB:
+    name: "Airline Beta"
+    baseUrl: "${AIRLINE_B_URL}"
+    timeout: 5000
+    retryAttempts: 3
+    enabled: true
+
+circuitBreaker:
+  failureThreshold: 3
+  resetTimeout: 30000
+  halfOpenAttempts: 2
+
+logging:
+  level: "info"
+  format: "json"
